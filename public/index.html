@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentSphere | Employee Management Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Decorative background elements -->
+    <div class="glow-bg-1"></div>
+    <div class="glow-bg-2"></div>
+
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="header-logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-users-gear"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>TalentSphere</h1>
+                    <p>Corporate Resource Analytics</p>
+                </div>
+            </div>
+
+            <!-- Dashboard Statistics -->
+            <div class="stats-container">
+                <div class="stat-card" id="stat-total-employees">
+                    <div class="stat-icon icon-blue">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total Staff</span>
+                        <h2 class="stat-value" id="val-total-employees">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card" id="stat-total-payroll">
+                    <div class="stat-icon icon-green">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Monthly Payroll</span>
+                        <h2 class="stat-value" id="val-total-payroll">$0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card" id="stat-total-departments">
+                    <div class="stat-icon icon-purple">
+                        <i class="fa-solid fa-sitemap"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Departments</span>
+                        <h2 class="stat-value" id="val-total-departments">0</h2>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT -->
+        <main class="dashboard-grid">
+            
+            <!-- LEFT PANEL: Manage / Input Form -->
+            <section class="form-panel">
+                <div class="glass-card form-card">
+                    <div class="card-header">
+                        <span class="card-subtitle">Employee Details</span>
+                        <h3 class="card-title" id="form-title">Register Employee</h3>
+                    </div>
+
+                    <form id="employee-form" autocomplete="off">
+                        <input type="hidden" id="employee-id-input">
+                        
+                        <div class="form-group">
+                            <label for="name-input">Full Name</label>
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-user input-icon"></i>
+                                <input type="text" id="name-input" placeholder="e.g. Alex Rivera" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="department-input">Department</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-building-user input-icon"></i>
+                                <input type="text" id="department-input" placeholder="e.g. Engineering, Sales, HR" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="salary-input">Monthly Salary (USD)</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-dollar-sign input-icon"></i>
+                                <input type="number" id="salary-input" placeholder="e.g. 5500" min="1" required>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="submit-btn">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span id="submit-btn-text">Submit Registration</span>
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="cancel-edit-btn" style="display: none;">
+                                <i class="fa-solid fa-xmark"></i>
+                                <span>Cancel Edit</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- RIGHT PANEL: Dashboard Table and Analytics -->
+            <section class="content-panel">
+                
+                <!-- Filters & Search -->
+                <div class="glass-card toolbar-card">
+                    <div class="toolbar">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            <input type="text" id="search-input" placeholder="Search by name or department...">
+                        </div>
+                        <div class="filter-box">
+                            <label for="dept-filter"><i class="fa-solid fa-filter"></i></label>
+                            <select id="dept-filter">
+                                <option value="all">All Departments</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Department Headcount Breakdown -->
+                <div class="glass-card breakdown-card">
+                    <div class="card-header">
+                        <h4 class="card-title-small"><i class="fa-solid fa-chart-pie card-icon-inline"></i>Department Allocation</h4>
+                    </div>
+                    <div class="dept-pills-container" id="dept-pills-container">
+                        <!-- Dynamic Pills Loaded Here -->
+                        <div class="pills-placeholder">No departments registered.</div>
+                    </div>
+                </div>
+
+                <!-- Employee Directory Table -->
+                <div class="glass-card table-card">
+                    <div class="card-header-table">
+                        <div class="card-header-left">
+                            <h3 class="card-title">Staff Registry</h3>
+                            <p class="card-description">Registered corporate employees</p>
+                        </div>
+                        <div class="table-actions">
+                            <button class="btn-icon-reload" id="btn-reload" title="Reload Registry">
+                                <i class="fa-solid fa-arrows-rotate"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="employee-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Salary</th>
+                                    <th class="text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="employee-table-body">
+                                <!-- Dynamic Rows Loaded Here -->
+                                <tr>
+                                    <td colspan="5" class="table-loading">
+                                        <i class="fa-solid fa-spinner fa-spin"></i> Loading records...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- TOAST CONTAINERS -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- CONFIRMATION MODAL -->
+    <div class="modal-backdrop" id="confirm-modal" style="display: none;">
+        <div class="glass-card modal-card">
+            <div class="modal-header">
+                <div class="modal-alert-icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <h3>Confirm Deletion</h3>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to remove <strong id="delete-employee-name">this employee</strong> from the company registry? This action is permanent and cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="confirm-cancel-btn">Cancel</button>
+                <button class="btn btn-danger" id="confirm-delete-btn">Delete Record</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Logic Script -->
+    <script src="app.js"></script>
+</body>
+</html>
